@@ -71,7 +71,7 @@ Literal values are allowed only for true structure: 1px lines, switch knob inset
 - Reduce text: counts become round badges, urgent conditions become a dismissible alert bar.
 - The hero card on a detail page has no progress bar; percent/target is plain text.
 - Detail pages carry their state (filter, period) in the URL so they are linkable.
-- Back button shows where the user came from, with a sensible fallback for direct links.
+- Back button shows where the user came from, with a sensible fallback for direct links. (The source project later hid it behind a flag as an owner experiment; build it behind a single flag so it can be toggled.)
 - Navigating to a page always starts at the top.
 
 ## 8. Vocabulary and copy
@@ -97,5 +97,5 @@ Literal values are allowed only for true structure: 1px lines, switch knob inset
 - **Link-styled buttons** (`a.btn`) have no underline and are center-aligned; full-row links show a chevron, not a blue underline.
 - **Onboarding** is a quiet card inside settings ("Complete N settings"), not a blocking tour.
 - **Urgent state** (for example overdue) becomes a dismissible alert bar at the top of the home screen; counts become a round badge. Give the alert bar real padding; do not make it tight.
-- **Notifications:** bell in the topbar with a count badge (cap at 99+ inside its frame); list grouped per day in one card; row = icon per type, title (semibold only when unread), body up to 2 lines, time at top right, unread dot. Money amounts appear only inside text.
+- **Notifications:** bell in the topbar with a count badge (cap the number, for example 9+ or 99+, so it never leaves its frame); list grouped per day in one card; row = icon per type, title (semibold only when unread), body up to 2 lines, time at top right, unread dot. Money amounts appear only inside text.
 - **Service worker / offline:** never cache authenticated API routes. Decide offline behavior explicitly (online-first is acceptable) and design the offline page.

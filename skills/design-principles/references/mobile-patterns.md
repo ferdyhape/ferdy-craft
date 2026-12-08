@@ -84,3 +84,53 @@ Standalone display, theme and background color matched to brand tokens, regular 
 - **Error on fields:** red border plus a message under the field, no extra icon (supersedes an older rule that added an icon).
 - **Sort by urgency:** lists put overdue/unpaid first, and the home screen shows the count.
 - **Day headings** on history lists (Today / Yesterday / date).
+
+## Component-level patterns (synced from the source code and revision log)
+
+- **Whole row is tappable:** a title link inside a row stretches its hit area over the entire row (pseudo-element), while real buttons or links inside the row stay on top.
+- **Touch targets without visual change:** small links, chips and round buttons reach 44px through a pseudo-element hit area; do not enlarge the visual. Small text uses a size token, never the browser default.
+- **Success feedback is automatic:** every mutation declares a success message once; a central toast provider shows it. Buttons that are processing set `aria-busy` and show a spinner. A toast may carry a second action next to Undo (for example "+1 again").
+- **Sheets:** content columns use `minmax(0, 1fr)` and no horizontal overflow (test many sheets at 360px). Stacked sheets are allowed; Esc closes only the topmost. Open sheets lock page scroll (counted, safe for stacking) and use `overscroll-behavior: contain`.
+- **Searchable picker:** fixed height so it does not shrink as results narrow; list, title and search anchor to the bottom; on a phone it follows the visual viewport when the keyboard opens and does not auto-scroll the search field. Search appears above a single named threshold constant (for example 7 options), with an explicit override per field.
+- **Amount fields do the math:** accept expressions (`25000+15000`) and unit abbreviations (k, m, locale variants), show the result under the field (`= Rp 40.000`) while sending a plain integer, reject negative results. Pasting a formatted amount (`Rp 1.250.000,00`) parses to the right integer. Quick chips appear on focus. Do not add a separate Paste button.
+- **Context-aware primary action:** the central "+" opens the same sheet with a preset that depends on the current page (for example a transfer on the savings page). It remains one component, not several forms.
+- **Search page:** a dedicated read-only search reached from the topbar; one field, grouped results with a capped count and "See all".
+- **Month stepper** shows a "This month" chip whenever the selected month is not the current one.
+- **Entity creation shortcut:** creating a related entity from inside a sheet opens the existing form in a stacked sheet and selects the result on return; the entity stays managed on its own page.
+- **PWA shortcuts:** the manifest can expose shortcuts (for example "Record token"); they require reinstalling the PWA to appear.
+- **Encoding:** check that symbols such as the multiplication sign and middle dot render correctly (a past commit shipped mojibake).
+
+## Testing aids
+
+- Keep **two seeded accounts**: a stress account (extreme data) and a realistic account (months of plausible data) so layouts are judged on believable content, not only on extremes. Never run seeders against production.
+- Keep a repeatable **browser audit script** (for example Playwright) that scans for small touch targets, inconsistent buttons and row lines.
+- State explicitly what was **not** tested on a real phone (keyboard behavior, PWA shortcuts, scroll lock); the source project records this per change.
+- Iterate visibly: the source topbar went through eight versions. Record why a version was kept or dropped in the decision log instead of silently overwriting.
+
+## Screen anatomy and component recipes (synced from feature pages, CSS and components)
+
+**Home / parent screen order**
+1. Page title.
+2. Dismissible alert bar for the most urgent state (dismissal remembered per browser session via sessionStorage, not forever).
+3. One hero card: label, big number, and up to three round labeled actions (icon in a translucent circle, label below). This hero is the one place the accent gradient and a colored shadow are allowed.
+4. A short quick-action list (at most 3 rows) with a one-tap action per row.
+5. Link rows to the main destinations, with count badges (cap the number) and a trailing chevron.
+6. Grouped summary cards (for example pocket groups), then a few recent rows with "See all".
+
+**Hero number states:** loading shows an inline skeleton bar for the number only; failed shows a dash, never 0; the hero itself can be tappable and smooth-scroll to the section it summarizes.
+
+**Charts**
+- Read colors from CSS tokens at runtime; no hex in chart code. Categorical series use the fixed palette; good/bad bars follow the sign of the value.
+- Legend at the bottom with point-style markers; hide the legend when there are many series (for example more than 8). Grid lines only on the value axis. Bars get a small corner radius.
+- Tooltips show the exact formatted value. Every chart has an `aria-label` and a toggle to a table view (the table lives on the detail page).
+- Chart box has `min-width: 0` and a token height. An unknown section or empty data shows an empty state with a way back, not a blank chart.
+
+**System pages (404, 403, 500, offline):** one shared shell with a large code, a title, one sentence and the actions. Never one-off layouts per error. Wrap the app in an error boundary that renders the same shell.
+
+**Skeleton implementation:** skeleton pieces reuse the real layout classes (hero, section head, row list with options for icon, sub-line, amount, trailing button, link) so shape matches exactly. The root is `role="status"` with `aria-busy` and a label.
+
+**Pull-to-refresh:** only active when the page is scrolled to the very top, passive touch listeners, a distance threshold (about 70px), states pull / ready / busy announced through an `aria-live` label, one instance in the shell.
+
+**Toast:** one toast at a time (a new one replaces the old), auto-dismiss after about 6 seconds, `role="status"`, up to two actions (extra plus Undo), actions close the toast.
+
+**Quick links row:** a navigation block of shortcut links on the home screen, labeled for assistive tech.

@@ -8,9 +8,12 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 ## [Unreleased]
 
 ### Added
+- design-principles: screen anatomy and component recipes (home layout order, hero card, charts, system pages, skeleton implementation, pull-to-refresh, toast) from a third sync of feature pages, CSS and components.
+- design-principles: component-level patterns, testing aids and decisions from a deep sync of components, shell and revision log (whole-row taps, automatic success toasts, stack-safe sheets, bottom-anchored picker, amount expressions, context-aware primary action, realistic seed accounts).
 - design-principles: rules synced from the Kantong Ajaib rule catalog (page title, switch, alert bar and badges, notifications pattern, auth skeleton hint, append-only detail actions, urgency sorting, offline caching).
 
 ### Changed
+- design-principles: back-button rule notes the source project's hide-behind-flag experiment; notification badge cap is generic (9+ or 99+).
 - design-principles: field errors show no extra icon (supersedes the older icon rule).
 
 ## [0.1.0] - 2026-12-08

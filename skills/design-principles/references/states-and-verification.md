@@ -48,7 +48,7 @@ Every user-supplied string must survive 100+ characters and unbroken words:
 | S12 | Double click, double submit, back/forward spam, refresh mid-action |
 | S13 | Extreme form input: empty, spaces, 1000 chars, letters in number fields, bad dates, pasted text |
 | S14 | Filters/search with special characters and no results |
-| S15 | Notification badge 99+ stays in its frame |
+| S15 | Notification badge at its cap (9+ / 99+) stays in its frame |
 | S16 | Keyboard-only and screen reader; Esc closes sheet, focus returns |
 | S17 | Boundary dates: month/year change, 29-31, timezones |
 | S18 | Long history (12+ periods) stays compact on the parent |

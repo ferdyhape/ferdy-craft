@@ -53,7 +53,7 @@ Origin: #119, #125.
 ## Back button shows origin
 Rule: the back link names the page the user came from, with a fallback parent for direct links.
 Why: owner decision; going to Notifications from Allotment shows "‹ Allotment".
-Origin: #131.
+Origin: #131. Note: #173 later hid the back button behind SHOW_BACK_LINK = false as an owner experiment; the rule stands whenever the button is shown.
 
 ## Shortcuts fill, never decide
 Rule: a shortcut opens an existing sheet with initial values; money and destructive decisions stay with the user, always a confirmation.
@@ -79,3 +79,13 @@ Origin: #138.
 Rule: page title component with accent line (#173); one shared Switch (#128); alert bar for urgent state and count badges (#143); error shown without icon (#166, supersedes #126 icon); onboarding card in settings (#117); service worker never caches API routes (#133).
 Why: gaps found when comparing this skill against the source project's UI compliance checklist rule catalog; source unchanged since 2026-12-04.
 Origin: docs/development/ui-compliance-checklist.md section 3, docs/architecture/04-design-system.md sections 7.
+
+## 2026-12-08 · Deep sync from Kantong Ajaib components and revision log
+Rule: whole-row tap areas (#142), automatic success toasts and aria-busy buttons (#156), stack-safe sheets with scroll lock (#153, #170, #219), bottom-anchored searchable picker (#159, #169), search threshold constant (#171), amount fields with expressions and locale-aware paste (#167), context-aware central action, realistic plus stress seed accounts (#172), real-phone testing gaps stated explicitly.
+Why: first sync only covered the design doc and checklists; reading ui.tsx, Shell.tsx, index.css and revision-log #125-#219 surfaced more rules. Also corrected: the back button is currently hidden by an owner experiment (#173); the notification badge cap differs between docs (99+) and code (9+), so the skill says "cap the number".
+Origin: frontend/src/components/ui.tsx, frontend/src/app/Shell.tsx, docs/development/revision-log.md.
+
+## 2026-12-08 · Third sync: feature pages, CSS and component internals
+Rule: home screen anatomy (alert, hero with round actions, 3-row quick list, link rows, summaries); the hero is the only gradient surface; hero failure shows a dash not zero; alert dismissal lasts one session; charts read token colors at runtime and offer a table view; one shared system-page shell; skeletons reuse real layout classes; pull-to-refresh only at scroll top; single replacing toast with two actions.
+Why: derived by reading HomePage, ReportsPage, SystemPage, Skeletons, Toast, PullToRefresh and the hero CSS; source still at 2e248f6 (2026-12-04), so these were gaps in coverage, not new decisions.
+Origin: frontend/src features and components.
