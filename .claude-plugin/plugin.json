@@ -1,6 +1,6 @@
 {
   "name": "ferdy-craft",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ferdy's personal craft playbook as Claude skills: principles, rules and decision rationale, not fixed styles. Currently: design-principles (mobile-first UI/UX, anti AI slop).",
   "author": { "name": "Ferdy Pradana" },
   "homepage": "https://github.com/ferdyhape/ferdy-craft",

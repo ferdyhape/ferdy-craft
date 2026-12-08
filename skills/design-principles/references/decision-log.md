@@ -94,3 +94,13 @@ Origin: frontend/src features and components.
 Rule: busy and disabled submit buttons with progressive labels; server-requested confirmation implemented once as a hook; in-place delete confirmation (no browser dialogs); live running-total status in allocation steps; auth screen conventions; settings as grouped link rows with one-field sheets; locale rules in one table; ISO storage with Intl display; tone() tints via color-mix.
 Why: read RecordSheet, ReminderGate, SettingsPage, AuthPages, LoginPage, format.ts, theme.ts and Icon.tsx; source still at 2e248f6 (2026-12-04).
 Origin: frontend/src features, lib and components.
+
+## 2026-12-08 · Fifth sync: audit scripts and platform details
+Rule: automated audit scans (overflow, small targets, missing names, text overflow, h1 count, console and API errors) across five widths and three seeded accounts; button style signature per page; dvh and safe-area insets; local fonts; one h1 per page.
+Why: read e2e/ui-audit.mjs, e2e/btn-audit.mjs and the base of index.css. Source still at 2e248f6 (2026-12-04); this pass added little beyond what earlier passes covered.
+Origin: frontend/e2e, frontend/src/styles/index.css.
+
+## 2026-12-08 · Sixth sync: archive, irreversible actions, dependent fields
+Rule: archive/restore icon pattern with collapsed archived list; irreversible action label and hint conventions; allocation forms recompute maxima; dependent selects fall back to a valid option; swap only when valid.
+Why: read SavingsPage, PeriodClosePage, NeedsPage and NeedDetailPage. Source still at 2e248f6 (2026-12-04); only these small patterns were new.
+Origin: frontend/src/features/pockets, period, needs.

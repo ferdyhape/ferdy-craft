@@ -67,3 +67,27 @@ Seed a dedicated stress account/dataset so these are repeatable.
 ## Audit protocol (when auditing many pages)
 
 Status per cell: not done, in progress, passed with evidence (grep result, file:line, or "screenshot 360px /route"), n/a with reason, violated. Never mark passed without evidence. Re-read the source rule before checking it; do not rely on a summary.
+
+## Automated audit (what the source project's scripts actually check)
+
+Keep two small Playwright scripts and run them before declaring a UI change done. Run them per seeded account (realistic, stress, empty) and per width (320, 360, 412, 768, 1280). Crawl from seed routes by following internal links, one visit per route pattern (ids normalized), capped at about 40 routes, with a screenshot each.
+
+Per page, flag:
+- Horizontal overflow of the document, and any element outside the viewport that is not inside a scroll container.
+- Interactive elements smaller than 44px that have no pseudo-element hit area.
+- Interactive elements with no accessible name (no text, `aria-label`, label, `aria-labelledby` or title).
+- Leaf text that overflows without an ellipsis.
+- The number of `h1` elements (exactly one per page).
+- Console errors and any API response with status 400 or above.
+
+A second script prints a **style signature of every button per page** (height, full-width or auto, font size and weight, radius, colors, shadow, padding, gap to the previous element, icon presence) so inconsistent variants are visible side by side. Diff the output by role: all primary buttons should match, all soft buttons should match.
+
+Do not hard-code machine paths or credentials in these scripts; take base URL and account from arguments or environment.
+
+## Platform details worth checking
+
+- Use dynamic viewport units (`100dvh`), not `100vh`, for full-height layouts.
+- Respect safe areas: bottom nav, FAB, bottom sheets and the auth card add `env(safe-area-inset-bottom)` padding.
+- Bundle fonts locally (for example with a font package) rather than loading from a CDN, so the first paint and offline PWA behave.
+- One global `:focus-visible` outline in the accent color; components do not remove it.
+- Exactly one `h1` per page; the visible page title is that `h1`.

@@ -161,3 +161,11 @@ Standalone display, theme and background color matched to brand tokens, regular 
 **Color and icons in code**
 - A `tone(color)` helper sets a CSS variable for the accent and derives the pastel tint with `color-mix` (about 16%), so tints stay correct in dark mode automatically.
 - Icons are one simple line-icon set (stroke style), decorative by default; a text label or `aria-label` always accompanies them.
+
+## Archive, irreversible actions and dependent fields (sixth sync)
+
+- **Archive / restore:** an icon button per row whose `aria-label` names the item ("Archive Coffee"); archived rows are dimmed and live in a collapsed `<details>` at the bottom with a count chip. Restore uses the same position and the symmetric icon. Nothing is permanently deleted when history depends on it.
+- **Irreversible actions:** the button label includes what it acts on ("Close December 2026"), a plain hint under it says it cannot be undone, and when the action is not yet allowed a hint says why and when it becomes possible (with the date). The button is disabled while blocked or processing.
+- **Allocation forms:** each field's maximum is recomputed from what is still unallocated (remaining plus its own current value); an "All left" fill button and a "Split evenly" chip (only when there is more than one target and something to split); an over-allocation error appears on the fields.
+- **Dependent selects:** destination options are filtered by what the source allows (the UI mirrors the rules for convenience, the server remains the guard). When the source changes, the destination falls back to the first valid option instead of keeping a stale value. A "Swap" chip appears only when the reverse move is valid.
+- **Not-found detail:** a missing entity id renders an empty state with a clear way back, never a blank page.

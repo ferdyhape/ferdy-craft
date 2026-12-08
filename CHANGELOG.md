@@ -7,7 +7,11 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Added
+- design-principles: archive/restore, irreversible-action and dependent-field patterns from a sixth sync.
+- design-principles: automated audit checklist, button style signature and platform details (dvh, safe areas, local fonts, one h1) from a fifth sync.
 - design-principles: forms, confirmation flows, auth and settings conventions, locale formatting and color helpers from a fourth sync (RecordSheet, ReminderGate, Settings, Auth, lib).
 - design-principles: screen anatomy and component recipes (home layout order, hero card, charts, system pages, skeleton implementation, pull-to-refresh, toast) from a third sync of feature pages, CSS and components.
 - design-principles: component-level patterns, testing aids and decisions from a deep sync of components, shell and revision log (whole-row taps, automatic success toasts, stack-safe sheets, bottom-anchored picker, amount expressions, context-aware primary action, realistic seed accounts).
@@ -27,5 +31,6 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 - Skill and ADR templates in `templates/`.
 - `scripts/validate.py` and a GitHub Actions workflow that runs it.
 
-[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ferdyhape/ferdy-craft/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ferdyhape/ferdy-craft/releases/tag/v0.1.0
