@@ -89,3 +89,8 @@ Origin: frontend/src/components/ui.tsx, frontend/src/app/Shell.tsx, docs/develop
 Rule: home screen anatomy (alert, hero with round actions, 3-row quick list, link rows, summaries); the hero is the only gradient surface; hero failure shows a dash not zero; alert dismissal lasts one session; charts read token colors at runtime and offer a table view; one shared system-page shell; skeletons reuse real layout classes; pull-to-refresh only at scroll top; single replacing toast with two actions.
 Why: derived by reading HomePage, ReportsPage, SystemPage, Skeletons, Toast, PullToRefresh and the hero CSS; source still at 2e248f6 (2026-12-04), so these were gaps in coverage, not new decisions.
 Origin: frontend/src features and components.
+
+## 2026-12-08 · Fourth sync: forms, confirmations, settings, formatting
+Rule: busy and disabled submit buttons with progressive labels; server-requested confirmation implemented once as a hook; in-place delete confirmation (no browser dialogs); live running-total status in allocation steps; auth screen conventions; settings as grouped link rows with one-field sheets; locale rules in one table; ISO storage with Intl display; tone() tints via color-mix.
+Why: read RecordSheet, ReminderGate, SettingsPage, AuthPages, LoginPage, format.ts, theme.ts and Icon.tsx; source still at 2e248f6 (2026-12-04).
+Origin: frontend/src features, lib and components.

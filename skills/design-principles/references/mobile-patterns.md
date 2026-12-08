@@ -134,3 +134,30 @@ Standalone display, theme and background color matched to brand tokens, regular 
 **Toast:** one toast at a time (a new one replaces the old), auto-dismiss after about 6 seconds, `role="status"`, up to two actions (extra plus Undo), actions close the toast.
 
 **Quick links row:** a navigation block of shortcut links on the home screen, labeled for assistive tech.
+
+## Forms, confirmation flows, formatting and settings (fourth sync)
+
+**Submit buttons**
+- While pending: `aria-busy` plus `disabled`, and the label may change to a progressive verb ("Checking...").
+- Also disabled while the form is known-invalid (password mismatch, OTP not 6 digits). Show the mismatch message under the field, not only a disabled button.
+
+**Confirmation flows**
+- **Server-requested confirmation:** when the server answers that a decision needs confirming (conflict status with a payload), show a dialog sheet summarizing the numbers (before, after, affected items), then repeat the same action with a confirm flag. Primary "Proceed", soft "Change". Implement once as a hook, not per page.
+- **Delete / destructive:** the sheet content swaps in place to a confirmation view with a danger-styled wide button; no separate browser `confirm()` dialogs.
+- **Multi-step sheet:** step 2 may demand an exact allocation (for example covering a shortfall). Show a live "filled X of Y" status that stays a hint when exact and turns into an error when not; each row has a max and an "All" fill button; side effects (borrowing) are announced in a status line before saving.
+
+**Auth screens**
+- Branded hero (brand, language switch, tagline) above a form card. Correct `autoComplete` (`username`, `current-password`, `new-password`), `enterKeyHint` (next on the email field, go on the last), password reveal, errors with `role="alert"`.
+- Verification code flow: resend button replaced by a countdown ("Resend in 42s"), unverified login redirects to the code screen.
+
+**Settings screen**
+- Grouped cards of link rows (icon tile, one-line title, chevron), each group with a short note. A row for a single value opens a sheet containing just that field. Language is a Segmented control. Data export is a plain download link row. A quiet onboarding hint tells how many settings remain.
+
+**Formatting and locale**
+- One table of locale rules (thousands and decimal separators, compact-number abbreviations, multiplier suffixes accepted in input). Adding a language means one table entry plus one translation file.
+- Store dates as ISO (`YYYY-MM-DD`, `YYYY-MM`), display through `Intl` with the active locale. "Today" is computed in local time, not UTC.
+- Labels are composed from named parts, never concatenated sentences, so both languages stay grammatical. Error codes from the API map to translated catalog keys.
+
+**Color and icons in code**
+- A `tone(color)` helper sets a CSS variable for the accent and derives the pastel tint with `color-mix` (about 16%), so tints stay correct in dark mode automatically.
+- Icons are one simple line-icon set (stroke style), decorative by default; a text label or `aria-label` always accompanies them.

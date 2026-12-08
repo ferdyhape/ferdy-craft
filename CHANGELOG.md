@@ -8,6 +8,7 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 ## [Unreleased]
 
 ### Added
+- design-principles: forms, confirmation flows, auth and settings conventions, locale formatting and color helpers from a fourth sync (RecordSheet, ReminderGate, Settings, Auth, lib).
 - design-principles: screen anatomy and component recipes (home layout order, hero card, charts, system pages, skeleton implementation, pull-to-refresh, toast) from a third sync of feature pages, CSS and components.
 - design-principles: component-level patterns, testing aids and decisions from a deep sync of components, shell and revision log (whole-row taps, automatic success toasts, stack-safe sheets, bottom-anchored picker, amount expressions, context-aware primary action, realistic seed accounts).
 - design-principles: rules synced from the Kantong Ajaib rule catalog (page title, switch, alert bar and badges, notifications pattern, auth skeleton hint, append-only detail actions, urgency sorting, offline caching).
