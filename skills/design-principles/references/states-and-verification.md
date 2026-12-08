@@ -16,6 +16,7 @@ Read when handling loading, empty, error, live or offline conditions, and before
 - **[SKL-1]** A skeleton follows the real content's shape (columns, icons, buttons, thickness), built from the real layout classes. The root is `role="status"` with `aria-busy` and a label.
 - **[SKL-2]** One page, one skeleton. Hold it until every query that forms the layout is done. No skeleton A then skeleton B, no sections that fill in later, no generic frame before the page's own frame.
 - **[SKL-3]** If the real title is already shown, the skeleton does not draw its own. A data-dependent title uses neutral text while loading.
+- **[SKL-7]** A page with no asynchronous data (static settings, about) renders immediately with no skeleton.
 - **[SKL-4]** First boot: resolve the route from the URL synchronously and render that page's own skeleton inside the shell at first paint. Content that data decides (hero or empty state) may differ from the skeleton; that is accepted. The boot must never leave a blank screen.
 - **[SKL-5]** Every new page ships its own skeleton; every layout change updates it. Do not lazy-load pages that have their own skeleton.
 - **[SKL-6]** Stagger animation limited to 6 steps; animated elements never cover the navigation; everything off under reduced motion.

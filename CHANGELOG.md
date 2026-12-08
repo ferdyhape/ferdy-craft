@@ -7,6 +7,15 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
+### Changed
+- design-principles: quick chips live in a reserved row (AMT-3); Undo and Cancel on append-only data are one mechanism at different times (FDB-2); precondition for irreversible actions comes from the domain (CNF-2); contrast also covers secondary hero text and translucent circles (COL-6); more allowed literals for drawing and animation geometry (TOK-2); dedicated list pages are exempt from parent limits (IA-3); a screen may have no primary button (BTN-8); hero actions keep contrast in the flat fallback (REC-2).
+
+### Added
+- Rules CNF-6 (archive confirmation), ROW-11 (state word in the meta line), ROW-12 (key status text never ellipsized), SKL-7 (static pages have no skeleton); minimum sheet implementation note (SHT-2); focus after a re-render (ACC-2).
+- SKILL.md: which references a full app reads; dark theme and dev state switches are facts, not deviations.
+
 ## [0.3.0] - 2026-12-09
 
 ### Changed
@@ -50,7 +59,8 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 - Skill and ADR templates in `templates/`.
 - `scripts/validate.py` and a GitHub Actions workflow that runs it.
 
-[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/ferdyhape/ferdy-craft/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ferdyhape/ferdy-craft/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ferdyhape/ferdy-craft/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ferdyhape/ferdy-craft/releases/tag/v0.1.0

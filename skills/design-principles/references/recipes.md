@@ -5,7 +5,7 @@ Read when building a specific screen. These are patterns to adapt, not templates
 ## Home / parent screen
 
 - **[REC-1]** Order: page title; one alert bar if needed ([ALR-1], [ALR-2]); one hero card; a short quick-action list (at most 3 rows, one tap per row); link rows to the main destinations with capped count badges and trailing chevrons; grouped summary cards; a few recent rows with "See all".
-- **[REC-2]** The hero card: label, one big number (display token), up to three round labeled actions (icon in a translucent circle, label below). It is the one place the accent gradient and a colored shadow are allowed, and it must pass [COL-6]. Loading shows an inline skeleton bar for the number only; failure shows a dash and the hero may fall back to a flat surface for unknown or error states; the hero may be tappable and smooth-scroll to the section it summarizes.
+- **[REC-2]** The hero card: label, one big number (display token), up to three round labeled actions (icon in a translucent circle, label below). It is the one place the accent gradient and a colored shadow are allowed, and it must pass [COL-6]. Loading shows an inline skeleton bar for the number only; failure shows a dash and the hero may fall back to a flat surface for unknown or error states, where its actions keep their contrast on that surface; the hero may be tappable and smooth-scroll to the section it summarizes.
 - **[REC-3]** A home with an urgent, user-addressed state (a queue call) puts that state in the hero or the top alert and demotes everything else.
 
 ## Charts

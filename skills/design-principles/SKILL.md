@@ -26,10 +26,10 @@ Every rule has a stable id (`[TOK-1]`, `[ALR-2]`, ...) in the reference files. T
 | Project deviations and extensions | [project-overrides.md](references/project-overrides.md) |
 | Why a rule exists, or recording a new general preference | [decision-log.md](references/decision-log.md) |
 
-   A full new app typically needs foundations, structure, inputs-and-sheets and states-and-verification; a single screen needs foundations plus one or two files.
+   A full new app typically needs foundations, structure, inputs-and-sheets and states-and-verification, then recipes for specific screens and anti-slop for the final self-review; a single screen needs foundations plus one or two files.
 2. Establish tokens first ([TOK-1]) before writing any screen.
 3. Build, then run [anti-slop.md](references/anti-slop.md) and the verification rules ([VER-1]). Report only what you actually saw or tested, and list what you did not verify.
-4. If a rule must be broken, ask first. In a project, record the answer in `.design-principles/overrides.md`; for a general preference, append it to the decision log.
+4. If a rule must be broken, ask first. (Supporting a dark theme and dev-only state switches are facts in `profile.md`, not deviations.) In a project, record the answer in `.design-principles/overrides.md`; for a general preference, append it to the decision log.
 5. If two rules seem to conflict, the more specific rule wins; if still unclear, ask and record the answer.
 
 ## The 12 core rules

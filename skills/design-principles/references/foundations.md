@@ -14,7 +14,7 @@ Read this first, before any design work. Every rule has a stable id like `[TOK-1
 ## Tokens
 
 - **[TOK-1]** Define tokens before any screen. Components consume tokens only.
-- **[TOK-2]** Raw values (hex, px, font weight numbers, z-index numbers, seconds) live only in the token file. Allowed literals outside it, each listed in the project's `tokens.md`: 1px lines, media-query breakpoints, switch knob inset, animation offsets, grid column widths, dynamic bar widths.
+- **[TOK-2]** Raw values (hex, px, font weight numbers, z-index numbers, seconds) live only in the token file. Allowed literals outside it, each listed in the project's `tokens.md`: 1px lines, media-query breakpoints, switch knob inset, grid column widths, dynamic bar widths, and drawing or animation geometry (rotation and gradient angles, keyframe offsets, shimmer percentages, chart label offsets).
 - **[TOK-7]** JS timings (polling interval, toast lifetime, debounce) and chart geometry are named constants at the top of the script or read from tokens, never inline magic numbers; chart label offsets and similar drawing geometry may stay literal and are listed in `tokens.md`. The focus ring width is a token.
 - **[TOK-3]** If a repeated size has no token, add the token first, then use it. Record it in `tokens.md` in the same change.
 - **[TOK-4]** Keep the body type scale small and add one **display** size token (about 40-56px) for the single hero number of a screen. Use it once per screen (on a system page, the large code is that screen's display use).
@@ -40,7 +40,7 @@ Read this first, before any design work. Every rule has a stable id like `[TOK-1
 - **[COL-4]** A subtle gradient is allowed only on the accent: the primary button, the brand mark and the one hero card. Nowhere else.
 - **[COL-5]** Text contrast is at least 4.5:1 (3:1 for text of 24px and above) in every theme. Color is never the only indicator of a state: pair it with an icon, text or shape.
 - **[COL-9]** Check contrast by computing the WCAG ratio for each pair in each supported theme: ink and surface, muted and surface, on-accent at both gradient stops, semantic colors on their tints. A short script or devtools is enough; estimating by eye is not.
-- **[COL-6]** On a gradient hero, text must pass the contrast ratio against the lightest and the darkest stop of the gradient. Use the `on-accent` token and check both stops.
+- **[COL-6]** On a gradient hero, secondary text, labels and the icons inside translucent circles or chips must also pass (text 4.5:1, non-text 3:1), measured with their final tint and re-measured after any tweak. Text on a gradient hero must pass the contrast ratio against the lightest and the darkest stop of the gradient. Use the `on-accent` token and check both stops.
 - **[COL-7]** More or less of a neutral quantity (distance, count, duration) is not good or bad. Use ink or accent. Use good/bad only when the user defined a goal or target, or for a money sign.
 - **[COL-8]** Variety is wanted, noise is not.
 
@@ -72,7 +72,7 @@ Read this first, before any design work. Every rule has a stable id like `[TOK-1
 ## Accessibility baseline
 
 - **[ACC-1]** Visible focus on every control (one global `:focus-visible` outline in the accent color; never removed). Exception: a heading that receives focus programmatically after navigation may drop its outline.
-- **[ACC-2]** Everything works with the keyboard; Esc closes overlays and returns focus to the trigger; sheets trap focus.
+- **[ACC-2]** Everything works with the keyboard; Esc closes overlays and returns focus to the trigger; sheets trap focus. If the trigger was re-rendered after a save, return focus to the equivalent element, or to the page title, never to the document body.
 - **[ACC-3]** Every control has a label or `aria-label`; the right `inputMode`, `enterKeyHint` and `autoComplete` are set on fields.
 - **[ACC-4]** `prefers-reduced-motion` is respected everywhere.
 - **[ACC-5]** Exactly one `h1` per page, and it is the visible page title.
