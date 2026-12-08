@@ -1,8 +1,19 @@
 # Project overrides (`.design-principles/`)
 
+Rule ids (`TOK-1`, `ALR-2`, `CORE-3`, ...) are defined in the other reference files. Cite them in the `Plugin rule` field; `dp.py check` verifies that they exist.
+
 The plugin holds Ferdy's general principles. A real project will sometimes need to deviate, or add rules of its own. Those deliberate choices live **in the project repository**, in a `.design-principles/` directory, so that every agent (and every person) can tell an *intentional* deviation from a *mistake*.
 
 The plugin never changes. The project records its exceptions next to its code.
+
+## Quick path
+
+1. Look for `.design-principles/` at the project root. Read `profile.md`, `tokens.md`, `overrides.md`.
+2. Missing and the task asks for it (new project): run `dp.py init`, fill every TODO. Missing otherwise: continue, offer once.
+3. Work. Use the project's token names. Follow active overrides inside their scope.
+4. Need to deviate: do what the user asked, name the rule id, ask once to record it. Nobody to ask: record `proposed`.
+5. Run `dp.py check --strict` before finishing. `proposed` entries and leftover TODOs are reported, not hidden.
+6. Never edit or renumber old entries.
 
 ## Directory layout
 
@@ -35,7 +46,7 @@ An override only beats a plugin rule inside its stated **Scope**. Outside that s
 
 1. Look for `.design-principles/` at the project root (or the nearest parent that has it).
 2. If it exists, read `profile.md`, `tokens.md` and `overrides.md` **before** the plugin references. Use the project's token names, never invent parallel ones.
-3. If it does not exist, continue with the plugin rules. On the first substantial design task, offer once to scaffold it (`dp.py init`). Do not create it without the user's yes.
+3. If it does not exist: when the task itself asks for it (a new project, "set up design principles"), run `dp.py init` and fill it as part of the work. Otherwise continue with the plugin rules and, on the first substantial design task, offer once to scaffold it. Do not create it unasked.
 
 ### While working
 
@@ -51,6 +62,7 @@ Trigger: the user explicitly asks for something that contradicts a plugin rule, 
 2. Tell them in one or two sentences which plugin rule it deviates from.
 3. Ask once whether to record it as an override. If yes, append an entry to `overrides.md` with status `active`. If the answer is unclear, record it as `proposed`.
 4. Never write an override on your own initiative as `active`.
+5. **No human available** (autonomous run, subagent, CI): you cannot ask. Record the deviation as `proposed` and say so in your report. A person later promotes it to `active` or removes it. A `proposed` entry is treated as intentional for the report but is flagged for confirmation.
 
 ### Writing an entry
 
@@ -60,7 +72,7 @@ Append to the end of `overrides.md`. Never renumber and never rewrite history: t
 ## DP-007 · Dark theme is required
 - Status: active
 - Type: override
-- Plugin rule: principles.md §3 Color (neutral base, one accent)
+- Plugin rule: COL-1
 - Decision: Support light and dark; dark surfaces use the --surface-dark-* tokens.
 - Reason: Users read mostly at night; client requirement.
 - Scope: global
@@ -71,7 +83,7 @@ Append to the end of `overrides.md`. Never renumber and never rewrite history: t
 - Evidence: PR #42
 ```
 
-Fields: `Status` (`proposed`, `active`, `expired`, `retired`, or `superseded by DP-NNN`), `Type` (`override` deviates from a plugin rule, `extension` adds a rule the plugin does not have), `Plugin rule` (file and section or `CORE-n`; `none` for an extension), `Decision`, `Reason`, `Scope` (`global` or screens, routes, components, globs), `Decided by`, `Date` (YYYY-MM-DD). Optional: `Tokens`, `Review` (date or condition), `Evidence`.
+Fields: `Status` (`proposed`, `active`, `expired`, `retired`, or `superseded by DP-NNN`), `Type` (`override` deviates from a plugin rule, `extension` adds a rule the plugin does not have), `Plugin rule` (one or more rule ids such as `COL-1` or `CORE-3`, comma separated; `none` for an extension), `Decision`, `Reason`, `Scope` (`global` or screens, routes, components, globs), `Decided by`, `Date` (YYYY-MM-DD). Optional: `Tokens`, `Review` (date or condition), `Evidence`.
 
 ### Reviewing and auditing
 
@@ -91,6 +103,8 @@ If the project uses design tokens, `tokens.md` is the inventory. Roles come from
 | "We target 360px minimum, EN and ID, Android PWA" | `profile.md` |
 | "We use a bottom tab bar with 5 items although the rule says fewer" | `overrides.md`, type override |
 | "Every amount uses the Rp prefix and k/rb/jt abbreviations" | `overrides.md`, type extension |
+| Supporting a dark theme | `profile.md` field Themes plus both token sets in `tokens.md`; not an override ([TOK-6]) |
+| Dev-only state switches such as `?state=empty` | `profile.md` under Dev tools; not an override ([VER-3]) |
 | A general preference that should apply to all projects | not here: add it to the plugin's decision log |
 
 ## Keeping the plugin and the project honest

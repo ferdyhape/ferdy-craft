@@ -22,10 +22,13 @@ This is Ferdy's personal playbook, but the same workflow applies to Ferdy and to
 
 ## Writing guidelines (agent friendly)
 
+- Give every rule a stable id (`**[PREFIX-n]**`, prefix of 2-5 capitals per theme) so overrides, audits and cross-references can cite it. Never renumber.
 - Write rules as imperative, checkable statements. Prefer "Buttons never touch the element above" over "Spacing should be nice".
 - Give the reason once, briefly, when it is not obvious.
 - Use tables and checklists for things an agent will scan; prose for reasoning.
 - Mark project-specific numbers as examples; do not present them as mandates.
+- Keep each reference file focused (aim for under 8KB) and route to it from the SKILL.md task table, so agents read only what the task needs.
+- Rules say what to do; reasons and history go in the decision log, not in the rule text.
 - English only. No secrets or personal data.
 
 ## Versioning and release

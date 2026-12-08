@@ -11,3 +11,4 @@ Rules: numbered sequentially; accepted ADRs are never edited, only superseded. U
 | [0003](0003-principles-not-styles.md) | Encode principles, not fixed styles | Accepted |
 | [0004](0004-agent-friendly-english-docs.md) | English, agent-friendly docs and conventions | Accepted |
 | [0005](0005-project-local-overrides.md) | Project-local override records | Accepted |
+| [0006](0006-stable-rule-ids-and-focused-references.md) | Stable rule ids and focused reference files | Accepted |

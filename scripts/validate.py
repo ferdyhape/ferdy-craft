@@ -78,6 +78,22 @@ if dp.exists():
             if r.returncode != 0:
                 err(f"dp.py {cmd} failed: {(r.stdout + r.stderr).strip()[:200]}")
 
+# stable rule ids: unique definitions, no dangling references
+for sk in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
+    docs = [sk / "SKILL.md"] + sorted((sk / "references").glob("*.md"))
+    defined: dict = {}
+    for f in docs:
+        for rid in re.findall(r"\*\*\[([A-Z]{2,5}-\d+)\]\*\*", f.read_text(encoding="utf-8")):
+            if rid in defined:
+                err(f"{f.relative_to(ROOT)}: rule id {rid} already defined in {defined[rid]}")
+            defined[rid] = f.relative_to(ROOT)
+    if not defined:
+        continue
+    for f in docs:
+        for rid in set(re.findall(r"\[([A-Z]{2,5}-\d+)\]", f.read_text(encoding="utf-8"))):
+            if rid not in defined and f.name != "decision-log.md":
+                err(f"{f.relative_to(ROOT)}: reference to undefined rule id {rid}")
+
 # README lists every skill
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for name in skill_names:

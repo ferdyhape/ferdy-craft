@@ -53,7 +53,7 @@ Origin: #119, #125.
 ## Back button shows origin
 Rule: the back link names the page the user came from, with a fallback parent for direct links.
 Why: owner decision; going to Notifications from Allotment shows "‹ Allotment".
-Origin: #131. Note: #173 later hid the back button behind SHOW_BACK_LINK = false as an owner experiment; the rule stands whenever the button is shown.
+Origin: #131. (Now rule LAY-9.) Note: #173 later hid the back button behind SHOW_BACK_LINK = false as an owner experiment; the rule stands whenever the button is shown.
 
 ## Shortcuts fill, never decide
 Rule: a shortcut opens an existing sheet with initial values; money and destructive decisions stay with the user, always a confirmation.
@@ -104,3 +104,14 @@ Origin: frontend/e2e, frontend/src/styles/index.css.
 Rule: archive/restore icon pattern with collapsed archived list; irreversible action label and hint conventions; allocation forms recompute maxima; dependent selects fall back to a valid option; swap only when valid.
 Why: read SavingsPage, PeriodClosePage, NeedsPage and NeedDetailPage. Source still at 2e248f6 (2026-12-04); only these small patterns were new.
 Origin: frontend/src/features/pockets, period, needs.
+
+
+## 2026-12-09 · Skill test with four sample apps, restructure and fixes
+Rule: references restructured into foundations, structure, inputs-and-sheets, states-and-verification, recipes; every rule has a stable id (PHI, TOK, COL, TYP, ICO, VOC, ACC, IA, LAY, ALR, ROW, BTN, LNK, INP, FLD, AMT, SHT, FDB, CNF, AUT, STA, SKL, LIV, TXT, VER, REC). Contradictions resolved: informational alerts are dismissible, action-required alerts are not (ALR-1, ALR-2); a row may carry one meta line when needed to tell rows apart (ROW-2); the same data in two views stays on one page (IA-4); one label style per form and floating labels only for all-text forms (FLD-1); muted text uses a token, never opacity (TOK-5). Added: display size token, sticky layering, status stepper, live and offline states, non-money numeric inputs, contrast on gradient heroes, semantic color on neutral metrics, irreversible non-delete confirmation, empty-state action rule, first-boot skeleton, inputMode guidance, dev state switches, allowed literals, verification without file://. Dark theme support is a profile fact, not an override.
+Why: four agents built kopi-kas, lari-log, klinik-antri and sewa-kost from the skill alone. All four reported the old references as too long and mixed with sync history, and reported the same contradictions and gaps; two independently recorded the same always-up label override; all four used `proposed` overrides because nobody could be asked. A browser check found 36px segmented buttons that the agent missed.
+Origin: skill-test samples (outside the repo) and their hand-back reports.
+
+## 2026-12-09 · Retest result and second-round clarifications
+Rule: after the restructure, klinik-antri and lari-log were rebuilt by fresh agents. Both needed zero overrides (before: 2 and 2 proposed), lari-log's 36px toggle defect no longer appeared, and a called state rendered as a non-dismissible alert. Remaining friction led to: named constants for JS timings and focus ring token (TOK-7), computed contrast method (COL-9), ordinal scales with faces (ICO-5), a single-alert treatment (ALR-4), what counts as the one primary and the central quick-action (BTN-8), rows that open sheets show no chevron (ROW-10), picker in stacked sheets (SHT-8), ordinal defaults and duration format (INP-2, INP-5), first-paint skeleton from the URL route (SKL-4), polling backoff numbers (LIV-2), touch-readable chart values (REC-5), a quick path in the override protocol, and `dp.py init` creating the project folder and accepting the `.design-principles` path.
+Why: the retest reports; the called-state screen showed both a hero banner and an alert bar saying the same thing, which ALR-4 now forbids.
+Origin: skill-test v2 samples (outside the repo).

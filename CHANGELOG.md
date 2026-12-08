@@ -7,7 +7,22 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Changed
+- design-principles: references restructured into `foundations`, `structure`, `inputs-and-sheets`, `states-and-verification` and `recipes`, routed by a task table in SKILL.md. The old `principles.md` and `mobile-patterns.md` are removed. (breaking for anything linking to them)
+- design-principles: every rule now has a stable id (for example `[COL-1]`); the anti-slop checklist and core rules cite them.
+- design-principles: resolved contradictions found in testing: informational alerts are dismissible, action-required alerts are not; a row may carry one meta line; chart and table toggle stays on one page; one label style per form; muted text uses a token, not opacity.
+- design-principles: dark theme support is a profile fact, not an override; dev state switches are not an override.
+- design-principles: examples made neutral (no money bias); history and sync wording moved out of the rules into the decision log.
+
 ### Added
+- design-principles: display size token, sticky layering, status stepper, live and offline states, non-money numeric inputs, contrast on gradient heroes, semantic color on neutral metrics, irreversible non-delete confirmation, empty-state action rule, first-boot skeleton, `inputMode` guidance, allowed literals, verification without `file://`.
+- Override protocol: nobody-to-ask rule (`proposed`), bootstrap when scaffolding is requested.
+- `dp.py check`: validates cited rule ids, ignores fenced examples, warns on leftover TODO and `proposed` entries, `--strict` option. Project template no longer ships an example entry.
+- Second-round clarifications from retesting: named JS timing constants and focus ring token (TOK-7), computed contrast method (COL-9), ordinal scales (ICO-5), single alert treatment (ALR-4), primary-button counting (BTN-8), sheet-opening rows (ROW-10), pickers in stacked sheets (SHT-8), first-paint skeleton from the URL, polling backoff numbers, touch-readable chart values, and a quick path in the override protocol.
+- `dp.py`: `init` creates the project folder; `--dir` accepts the project root or the `.design-principles` directory.
+- ADR 0006: stable rule ids and focused reference files.
 - design-principles: project-local overrides. A project records intentional deviations and project-specific extensions in `.design-principles/` (`profile.md`, `tokens.md`, `overrides.md`). Includes the precedence rules and agent protocol (`references/project-overrides.md`), project templates, `scripts/dp.py` (`init` and `check`), and stable `CORE-1..12` ids for the core rules.
 - ADR 0005: project-local override records.
 
@@ -35,6 +50,7 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 - Skill and ADR templates in `templates/`.
 - `scripts/validate.py` and a GitHub Actions workflow that runs it.
 
-[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ferdyhape/ferdy-craft/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/ferdyhape/ferdy-craft/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ferdyhape/ferdy-craft/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/ferdyhape/ferdy-craft/releases/tag/v0.1.0
