@@ -7,6 +7,12 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 
 ## [Unreleased]
 
+### Added
+- design-principles: rules synced from the Kantong Ajaib rule catalog (page title, switch, alert bar and badges, notifications pattern, auth skeleton hint, append-only detail actions, urgency sorting, offline caching).
+
+### Changed
+- design-principles: field errors show no extra icon (supersedes the older icon rule).
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

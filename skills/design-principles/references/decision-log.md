@@ -74,3 +74,8 @@ Origin: #124, #141, #144.
 Rule: not everything bold; one focal point; at most 2-3 weights per view.
 Why: "if everything is highlighted, nothing stands out".
 Origin: #138.
+
+## 2026-12-08 · Sync from Kantong Ajaib rule catalog
+Rule: page title component with accent line (#173); one shared Switch (#128); alert bar for urgent state and count badges (#143); error shown without icon (#166, supersedes #126 icon); onboarding card in settings (#117); service worker never caches API routes (#133).
+Why: gaps found when comparing this skill against the source project's UI compliance checklist rule catalog; source unchanged since 2026-12-04.
+Origin: docs/development/ui-compliance-checklist.md section 3, docs/architecture/04-design-system.md sections 7.

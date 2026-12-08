@@ -85,3 +85,17 @@ Literal values are allowed only for true structure: 1px lines, switch knob inset
 - Contrast at least 4.5:1, visible focus, keyboard-operable controls, `prefers-reduced-motion`.
 - Every control has a label or `aria-label`; Esc closes a sheet and focus returns to the trigger.
 - Right `inputMode`, `enterKeyHint`, `autoComplete` on every field.
+
+## 10. Additional rules (synced from the source project)
+
+- **Page title:** every page uses one shared title component (title plus optional description) with a short accent line above it. No box and no icon around it, because that reads as content.
+- **Action text on main cards** is medium-sized and unobtrusive; the button carries the action, not the sentence.
+- **Switch:** one shared switch component for all toggles. The knob is vertically centered and slides fully to the edge; its size derives from tokens. Switch text is short; do not repeat a hint the label already makes clear.
+- **No duplicate labels:** do not repeat a field label that equals the sheet title.
+- **Calculated results** use medium weight, not semibold; short labels so they fit at 360px.
+- **Layered values** in a detail row (for example frequency plus amount) are stacked and right-aligned.
+- **Link-styled buttons** (`a.btn`) have no underline and are center-aligned; full-row links show a chevron, not a blue underline.
+- **Onboarding** is a quiet card inside settings ("Complete N settings"), not a blocking tour.
+- **Urgent state** (for example overdue) becomes a dismissible alert bar at the top of the home screen; counts become a round badge. Give the alert bar real padding; do not make it tight.
+- **Notifications:** bell in the topbar with a count badge (cap at 99+ inside its frame); list grouped per day in one card; row = icon per type, title (semibold only when unread), body up to 2 lines, time at top right, unread dot. Money amounts appear only inside text.
+- **Service worker / offline:** never cache authenticated API routes. Decide offline behavior explicitly (online-first is acceptable) and design the offline page.

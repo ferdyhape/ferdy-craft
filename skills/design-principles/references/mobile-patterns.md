@@ -74,3 +74,13 @@ Brand on the accent gradient, large brand and tagline, form as a bottom sheet (f
 ## PWA / app shell
 
 Standalone display, theme and background color matched to brand tokens, regular plus maskable icons. Changing brand color means updating these too. One pull-to-refresh, in the shell only.
+
+## Additional patterns (synced from the source project)
+
+- **Auth skeleton hint:** while the session loads, a small localStorage hint decides which skeleton to draw (app shell if previously signed in, auth layout otherwise), so the first paint is never the wrong frame.
+- **History/log first:** if the product's core is history, every related page has a short path to it, and the log is easy to open and read.
+- **Special-state markers** (late, backdated, loan, extra, covered) are visible and consistent everywhere they appear.
+- **Append-only data:** when records cannot be edited, the detail page offers Share and Cancel (a reversing entry), not Edit.
+- **Error on fields:** red border plus a message under the field, no extra icon (supersedes an older rule that added an icon).
+- **Sort by urgency:** lists put overdue/unpaid first, and the home screen shows the count.
+- **Day headings** on history lists (Today / Yesterday / date).
