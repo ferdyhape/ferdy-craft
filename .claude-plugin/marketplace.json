@@ -1,0 +1,15 @@
+{
+  "name": "ferdy-craft",
+  "owner": { "name": "Ferdy Pradana" },
+  "metadata": {
+    "description": "Marketplace for the ferdy-craft plugin: Ferdy's personal craft playbook as Claude skills."
+  },
+  "plugins": [
+    {
+      "name": "ferdy-craft",
+      "source": "./",
+      "description": "Ferdy's personal craft playbook as Claude skills. Currently: design-principles (mobile-first UI/UX, anti AI slop).",
+      "category": "productivity"
+    }
+  ]
+}
