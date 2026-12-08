@@ -12,6 +12,10 @@ It deliberately does **not** lock in a palette, font or visual style. It records
 
 New skills are added as `skills/<name>/`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Project overrides
+
+A project that uses a skill can record its own deliberate deviations in a `.design-principles/` directory in its repo, so agents and people know a mismatch is intentional. Scaffold it with `python3 <skill-dir>/scripts/dp.py init`; the protocol is in [references/project-overrides.md](skills/design-principles/references/project-overrides.md).
+
 ## Install
 
 ```

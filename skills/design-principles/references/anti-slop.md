@@ -28,6 +28,8 @@ Run this on any screen before showing it. A "yes" to any item is a defect to fix
 - [ ] Tiny touch targets (under 44px) or cramped chips touching the element above.
 - [ ] Looks fine only with the sample data; breaks with long text, zero, or huge numbers.
 
+- [ ] A deviation from the plugin's rules that no entry in `.design-principles/overrides.md` explains (intentional deviations must be recorded; unrecorded ones are defects).
+
 ## What good looks like
 
 - One focal point, then a clear second and third level.

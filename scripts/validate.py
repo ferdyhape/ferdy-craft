@@ -66,6 +66,18 @@ for d in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
         if not (d / target).exists():
             err(f"skills/{d.name}/SKILL.md: broken link {target}")
 
+# project template scaffolds and validates (dp.py)
+import subprocess
+import tempfile
+
+dp = ROOT / "skills" / "design-principles" / "scripts" / "dp.py"
+if dp.exists():
+    with tempfile.TemporaryDirectory() as tmp:
+        for cmd in ("init", "check"):
+            r = subprocess.run([sys.executable, str(dp), cmd, "--dir", tmp], capture_output=True, text=True)
+            if r.returncode != 0:
+                err(f"dp.py {cmd} failed: {(r.stdout + r.stderr).strip()[:200]}")
+
 # README lists every skill
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 for name in skill_names:

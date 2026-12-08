@@ -7,6 +7,10 @@ Scope tags in entries (for example `design-principles:`) name the skill that cha
 
 ## [Unreleased]
 
+### Added
+- design-principles: project-local overrides. A project records intentional deviations and project-specific extensions in `.design-principles/` (`profile.md`, `tokens.md`, `overrides.md`). Includes the precedence rules and agent protocol (`references/project-overrides.md`), project templates, `scripts/dp.py` (`init` and `check`), and stable `CORE-1..12` ids for the core rules.
+- ADR 0005: project-local override records.
+
 ## [0.2.0] - 2026-12-08
 
 ### Added
